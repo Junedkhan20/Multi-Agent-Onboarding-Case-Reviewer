@@ -1,0 +1,72 @@
+{
+  "synthetic": true,
+  "title": "Date of birth and name mismatch",
+  "submittedOn": "2026-12-01",
+  "customer": {
+    "fullName": "Priya Oakenshaw",
+    "previousNames": [],
+    "dateOfBirth": "1985-02-17",
+    "nationality": "GB",
+    "countryOfResidence": "GB",
+    "email": "priya.oakenshaw@example.com",
+    "phone": "+44 20 7946 0000"
+  },
+  "identity": {
+    "documentType": "passport",
+    "documentNumber": "SYN100003",
+    "nameOnDocument": "Helena Marchbanks",
+    "dateOfBirthOnDocument": "1979-11-03",
+    "issuingCountry": "GB",
+    "expiryDate": "2034-05-01"
+  },
+  "address": {
+    "line1": "88 Dummy Road",
+    "city": "Testbury",
+    "postcode": "TB4 2QQ",
+    "country": "GB"
+  },
+  "occupation": {
+    "kind": "employed",
+    "employerName": "Fabrikam (fictional)",
+    "jobTitle": "Designer",
+    "annualIncome": 47000
+  },
+  "documents": [
+    {
+      "type": "passport",
+      "fileName": "passport.pdf",
+      "status": "verified",
+      "nameOnDocument": "Helena Marchbanks",
+      "addressOnDocument": null,
+      "issuedOn": "2024-05-01"
+    },
+    {
+      "type": "proof_of_address",
+      "fileName": "utility-bill.pdf",
+      "status": "verified",
+      "nameOnDocument": "Priya Oakenshaw",
+      "addressOnDocument": "88 Dummy Road, Testbury, TB4 2QQ",
+      "issuedOn": "2026-11-05"
+    },
+    {
+      "type": "proof_of_income",
+      "fileName": "payslip.pdf",
+      "status": "verified",
+      "nameOnDocument": "Priya Oakenshaw",
+      "addressOnDocument": null,
+      "issuedOn": "2026-11-28"
+    }
+  ],
+  "riskIndicators": {
+    "sanctionsScreening": "clear",
+    "politicallyExposed": false,
+    "adverseMedia": "none",
+    "sourceOfFunds": "Salary",
+    "expectedMonthlyTurnover": 3500,
+    "cashIntensity": "low",
+    "transactionCountries": [
+      "GB"
+    ]
+  },
+  "applicantNotes": null
+}

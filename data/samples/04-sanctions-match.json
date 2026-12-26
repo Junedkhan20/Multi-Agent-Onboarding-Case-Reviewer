@@ -1,0 +1,73 @@
+{
+  "synthetic": true,
+  "title": "Confirmed sanctions match",
+  "submittedOn": "2026-12-01",
+  "customer": {
+    "fullName": "Viktor Examplov",
+    "previousNames": [],
+    "dateOfBirth": "1971-06-08",
+    "nationality": "GB",
+    "countryOfResidence": "GB",
+    "email": "viktor.examplov@example.com",
+    "phone": "+44 20 7946 0000"
+  },
+  "identity": {
+    "documentType": "passport",
+    "documentNumber": "SYN100004",
+    "nameOnDocument": "Viktor Examplov",
+    "dateOfBirthOnDocument": "1971-06-08",
+    "issuingCountry": "GB",
+    "expiryDate": "2034-05-01"
+  },
+  "address": {
+    "line1": "1 Fictional Quay",
+    "city": "Exampleton",
+    "postcode": "EX2 7BB",
+    "country": "GB"
+  },
+  "occupation": {
+    "kind": "employed",
+    "employerName": "Placeholder Shipping (fictional)",
+    "jobTitle": "Director",
+    "annualIncome": 310000
+  },
+  "documents": [
+    {
+      "type": "passport",
+      "fileName": "passport.pdf",
+      "status": "verified",
+      "nameOnDocument": "Viktor Examplov",
+      "addressOnDocument": null,
+      "issuedOn": "2024-05-01"
+    },
+    {
+      "type": "proof_of_address",
+      "fileName": "utility-bill.pdf",
+      "status": "verified",
+      "nameOnDocument": "Viktor Examplov",
+      "addressOnDocument": "1 Fictional Quay, Exampleton, EX2 7BB",
+      "issuedOn": "2026-11-05"
+    },
+    {
+      "type": "proof_of_income",
+      "fileName": "payslip.pdf",
+      "status": "verified",
+      "nameOnDocument": "Viktor Examplov",
+      "addressOnDocument": null,
+      "issuedOn": "2026-11-28"
+    }
+  ],
+  "riskIndicators": {
+    "sanctionsScreening": "confirmed_match",
+    "politicallyExposed": false,
+    "adverseMedia": "confirmed",
+    "sourceOfFunds": "Shipping dividends",
+    "expectedMonthlyTurnover": 90000,
+    "cashIntensity": "high",
+    "transactionCountries": [
+      "GB",
+      "IR"
+    ]
+  },
+  "applicantNotes": null
+}

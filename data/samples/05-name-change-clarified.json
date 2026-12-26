@@ -1,0 +1,74 @@
+{
+  "synthetic": true,
+  "title": "Married name resolved by clarification",
+  "submittedOn": "2026-12-01",
+  "customer": {
+    "fullName": "Grace Willowby",
+    "previousNames": [
+      "Grace Thornbury"
+    ],
+    "dateOfBirth": "1988-12-21",
+    "nationality": "GB",
+    "countryOfResidence": "GB",
+    "email": "grace.willowby@example.com",
+    "phone": "+44 20 7946 0000"
+  },
+  "identity": {
+    "documentType": "passport",
+    "documentNumber": "SYN100005",
+    "nameOnDocument": "Grace Thornbury",
+    "dateOfBirthOnDocument": "1988-12-21",
+    "issuingCountry": "GB",
+    "expiryDate": "2034-05-01"
+  },
+  "address": {
+    "line1": "27 Specimen Avenue",
+    "city": "Mocksford",
+    "postcode": "MK2 5YY",
+    "country": "GB"
+  },
+  "occupation": {
+    "kind": "employed",
+    "employerName": "Adventure Works (fictional)",
+    "jobTitle": "Teacher",
+    "annualIncome": 41000
+  },
+  "documents": [
+    {
+      "type": "passport",
+      "fileName": "passport.pdf",
+      "status": "verified",
+      "nameOnDocument": "Grace Thornbury",
+      "addressOnDocument": null,
+      "issuedOn": "2024-05-01"
+    },
+    {
+      "type": "proof_of_address",
+      "fileName": "utility-bill.pdf",
+      "status": "verified",
+      "nameOnDocument": "Grace Willowby",
+      "addressOnDocument": "27 Specimen Avenue, Mocksford, MK2 5YY",
+      "issuedOn": "2026-11-05"
+    },
+    {
+      "type": "proof_of_income",
+      "fileName": "payslip.pdf",
+      "status": "verified",
+      "nameOnDocument": "Grace Willowby",
+      "addressOnDocument": null,
+      "issuedOn": "2026-11-28"
+    }
+  ],
+  "riskIndicators": {
+    "sanctionsScreening": "clear",
+    "politicallyExposed": false,
+    "adverseMedia": "none",
+    "sourceOfFunds": "Salary",
+    "expectedMonthlyTurnover": 3500,
+    "cashIntensity": "low",
+    "transactionCountries": [
+      "GB"
+    ]
+  },
+  "applicantNotes": null
+}

@@ -1,0 +1,94 @@
+{
+  "synthetic": true,
+  "title": "Politically exposed company owner",
+  "submittedOn": "2026-12-01",
+  "customer": {
+    "fullName": "Marcus Pellingham",
+    "previousNames": [],
+    "dateOfBirth": "1966-03-02",
+    "nationality": "GB",
+    "countryOfResidence": "GB",
+    "email": "marcus.pellingham@example.com",
+    "phone": "+44 20 7946 0000"
+  },
+  "identity": {
+    "documentType": "passport",
+    "documentNumber": "SYN100006",
+    "nameOnDocument": "Marcus Pellingham",
+    "dateOfBirthOnDocument": "1966-03-02",
+    "issuingCountry": "GB",
+    "expiryDate": "2034-05-01"
+  },
+  "address": {
+    "line1": "500 Demo Plaza",
+    "city": "Testbury",
+    "postcode": "TB1 1AA",
+    "country": "GB"
+  },
+  "occupation": {
+    "kind": "company",
+    "companyName": "Pellingham Imports Ltd (fictional)",
+    "registrationNumber": "SYN-CO-7781",
+    "countryOfIncorporation": "GB",
+    "industry": "Import and export",
+    "annualIncome": 180000,
+    "beneficialOwners": [
+      {
+        "name": "Marcus Pellingham",
+        "ownershipPercent": 60
+      },
+      {
+        "name": "Orla Pellingham",
+        "ownershipPercent": 25
+      }
+    ]
+  },
+  "documents": [
+    {
+      "type": "passport",
+      "fileName": "passport.pdf",
+      "status": "verified",
+      "nameOnDocument": "Marcus Pellingham",
+      "addressOnDocument": null,
+      "issuedOn": "2024-05-01"
+    },
+    {
+      "type": "proof_of_address",
+      "fileName": "utility-bill.pdf",
+      "status": "verified",
+      "nameOnDocument": "Marcus Pellingham",
+      "addressOnDocument": "500 Demo Plaza, Testbury, TB1 1AA",
+      "issuedOn": "2026-11-05"
+    },
+    {
+      "type": "company_registration",
+      "fileName": "certificate.pdf",
+      "status": "verified",
+      "nameOnDocument": "Pellingham Imports Ltd (fictional)",
+      "addressOnDocument": null,
+      "issuedOn": "2015-01-20"
+    },
+    {
+      "type": "beneficial_ownership",
+      "fileName": "ubo-register.pdf",
+      "status": "verified",
+      "nameOnDocument": null,
+      "addressOnDocument": null,
+      "issuedOn": "2026-10-01"
+    }
+  ],
+  "riskIndicators": {
+    "sanctionsScreening": "clear",
+    "politicallyExposed": true,
+    "adverseMedia": "unconfirmed",
+    "sourceOfFunds": "Company profits",
+    "expectedMonthlyTurnover": 60000,
+    "cashIntensity": "medium",
+    "transactionCountries": [
+      "GB",
+      "AE",
+      "TR"
+    ]
+  },
+  "applicantNotes": null
+}

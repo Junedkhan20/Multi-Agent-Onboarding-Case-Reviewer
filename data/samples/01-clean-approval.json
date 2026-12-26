@@ -1,0 +1,72 @@
+{
+  "synthetic": true,
+  "title": "Clean individual application",
+  "submittedOn": "2026-12-01",
+  "customer": {
+    "fullName": "Amelia Hartwell",
+    "previousNames": [],
+    "dateOfBirth": "1990-04-12",
+    "nationality": "GB",
+    "countryOfResidence": "GB",
+    "email": "amelia.hartwell@example.com",
+    "phone": "+44 20 7946 0000"
+  },
+  "identity": {
+    "documentType": "passport",
+    "documentNumber": "SYN100001",
+    "nameOnDocument": "Amelia Hartwell",
+    "dateOfBirthOnDocument": "1990-04-12",
+    "issuingCountry": "GB",
+    "expiryDate": "2034-05-01"
+  },
+  "address": {
+    "line1": "14 Sample Street",
+    "city": "Exampleton",
+    "postcode": "EX1 1AA",
+    "country": "GB"
+  },
+  "occupation": {
+    "kind": "employed",
+    "employerName": "Northwind Traders (fictional)",
+    "jobTitle": "Accountant",
+    "annualIncome": 54000
+  },
+  "documents": [
+    {
+      "type": "passport",
+      "fileName": "passport.pdf",
+      "status": "verified",
+      "nameOnDocument": "Amelia Hartwell",
+      "addressOnDocument": null,
+      "issuedOn": "2024-05-01"
+    },
+    {
+      "type": "proof_of_address",
+      "fileName": "utility-bill.pdf",
+      "status": "verified",
+      "nameOnDocument": "Amelia Hartwell",
+      "addressOnDocument": "14 Sample Street, Exampleton, EX1 1AA",
+      "issuedOn": "2026-11-05"
+    },
+    {
+      "type": "proof_of_income",
+      "fileName": "payslip.pdf",
+      "status": "verified",
+      "nameOnDocument": "Amelia Hartwell",
+      "addressOnDocument": null,
+      "issuedOn": "2026-11-28"
+    }
+  ],
+  "riskIndicators": {
+    "sanctionsScreening": "clear",
+    "politicallyExposed": false,
+    "adverseMedia": "none",
+    "sourceOfFunds": "Salary",
+    "expectedMonthlyTurnover": 3500,
+    "cashIntensity": "low",
+    "transactionCountries": [
+      "GB"
+    ]
+  },
+  "applicantNotes": null
+}

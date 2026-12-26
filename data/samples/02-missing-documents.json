@@ -1,0 +1,56 @@
+{
+  "synthetic": true,
+  "title": "Missing proof of address and income",
+  "submittedOn": "2026-12-01",
+  "customer": {
+    "fullName": "Tobias Fennimore",
+    "previousNames": [],
+    "dateOfBirth": "1998-09-30",
+    "nationality": "GB",
+    "countryOfResidence": "GB",
+    "email": "tobias.fennimore@example.com",
+    "phone": null
+  },
+  "identity": {
+    "documentType": "passport",
+    "documentNumber": "SYN100002",
+    "nameOnDocument": "Tobias Fennimore",
+    "dateOfBirthOnDocument": "1998-09-30",
+    "issuingCountry": "GB",
+    "expiryDate": "2034-05-01"
+  },
+  "address": {
+    "line1": "3 Placeholder Lane",
+    "city": "Mocksford",
+    "postcode": "MK9 9ZZ",
+    "country": "GB"
+  },
+  "occupation": {
+    "kind": "employed",
+    "employerName": "Contoso (fictional)",
+    "jobTitle": "Barista",
+    "annualIncome": 23000
+  },
+  "documents": [
+    {
+      "type": "passport",
+      "fileName": "passport.pdf",
+      "status": "verified",
+      "nameOnDocument": "Tobias Fennimore",
+      "addressOnDocument": null,
+      "issuedOn": "2024-05-01"
+    }
+  ],
+  "riskIndicators": {
+    "sanctionsScreening": "clear",
+    "politicallyExposed": false,
+    "adverseMedia": "none",
+    "sourceOfFunds": "Salary",
+    "expectedMonthlyTurnover": 3500,
+    "cashIntensity": "low",
+    "transactionCountries": [
+      "GB"
+    ]
+  },
+  "applicantNotes": null
+}

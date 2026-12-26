@@ -1,0 +1,63 @@
+{
+  "synthetic": true,
+  "title": "Expired passport and stale address proof",
+  "submittedOn": "2026-12-01",
+  "customer": {
+    "fullName": "Nadia Brackenridge",
+    "previousNames": [],
+    "dateOfBirth": "1959-01-25",
+    "nationality": "GB",
+    "countryOfResidence": "GB",
+    "email": "nadia.brackenridge@example.com",
+    "phone": "+44 20 7946 0000"
+  },
+  "identity": {
+    "documentType": "passport",
+    "documentNumber": "SYN100008",
+    "nameOnDocument": "Nadia Brackenridge",
+    "dateOfBirthOnDocument": "1959-01-25",
+    "issuingCountry": "GB",
+    "expiryDate": "2025-08-14"
+  },
+  "address": {
+    "line1": "62 Prototype Park",
+    "city": "Mocksford",
+    "postcode": "MK7 3DD",
+    "country": "GB"
+  },
+  "occupation": {
+    "kind": "not_working",
+    "status": "retired",
+    "annualIncome": 21000
+  },
+  "documents": [
+    {
+      "type": "passport",
+      "fileName": "passport.pdf",
+      "status": "verified",
+      "nameOnDocument": "Nadia Brackenridge",
+      "addressOnDocument": null,
+      "issuedOn": "2015-08-14"
+    },
+    {
+      "type": "proof_of_address",
+      "fileName": "old-bank-letter.pdf",
+      "status": "verified",
+      "nameOnDocument": "Nadia Brackenridge",
+      "addressOnDocument": "62 Prototype Park, Mocksford, MK7 3DD",
+      "issuedOn": "2026-02-01"
+    }
+  ],
+  "riskIndicators": {
+    "sanctionsScreening": "clear",
+    "politicallyExposed": false,
+    "adverseMedia": "none",
+    "sourceOfFunds": "Pension",
+    "expectedMonthlyTurnover": 1700,
+    "cashIntensity": "low",
+    "transactionCountries": [
+      "GB"
+    ]
+  },
+  "applicantNotes": null
+}
