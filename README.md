@@ -3,8 +3,10 @@
 Four specialised AI agents review a **synthetic** bank onboarding case. A supervisor coordinates them, deterministic
 policy rules check their result, and a person decides, unless the case is a clean approval and automatic processing is on.
 
-**Stack:** React 19, Node.js, TypeScript (frontend and backend), PostgreSQL, a custom TypeScript orchestrator, and either
-an offline mock AI or Claude.
+**Stack:** React 19, Ant Design 6, Tailwind CSS 4, Node.js, TypeScript (frontend and backend), PostgreSQL, a custom
+TypeScript orchestrator, and either an offline mock AI or Claude.
+
+![A case that the agents referred to a person](docs/ui-review.png)
 
 - [Setup](#setup)
 - [Architecture](#architecture)
@@ -108,7 +110,13 @@ There is also an [image of this diagram](docs/architecture.png).
 | `server/src/providers` | Mock, Claude and fault-injection providers behind one interface |
 | `server/src/workflow` | Supervisor, state machine, policy guard and autonomy gate, action mapping |
 | `server/src/db`, `server/db/migrations` | Repository, seed script and SQL schema |
-| `web/src` | React UI. It uses the server only through the HTTP API. |
+| `web/src/components` | Reusable UI parts: sheets, tags, form fields and the passport graphics |
+| `web/src/features`, `web/src/layout` | The home, case and editor pages, and the frame around them |
+| `web/src/hooks`, `web/src/lib` | Data loading and polling, routes, labels and formats |
+
+The UI uses the server only through the HTTP API. It is styled as a travel document: a case opens like a passport page,
+and only a real decision gets a stamp. Ant Design supplies the controls, themed in `web/src/theme.ts`. Tailwind handles
+layout, with its colours in `web/src/index.css`.
 
 ## Agent responsibilities
 
@@ -202,7 +210,7 @@ needs a person.
 
 ## Completed functionality
 
-- Create, upload, select and edit cases
+- Create, upload, select, search and edit cases
 - Four agents, a supervisor, typed hand-offs and a clarification loop
 - Explained recommendations with citations, policy overrides and reasons for human review
 - Execution trace, agent findings, typed inputs and outputs, and final outcome in the UI
@@ -271,6 +279,7 @@ automatic decisions per day, and automatic fallback when agreement drops. Becaus
 - A custom TypeScript orchestrator rather than a framework such as LangGraph
 - An offline mock plus Claude behind one interface
 - Only clean approvals may be automatic; rejections and referrals always go to a person
+- Ant Design and Tailwind CSS for the UI, built from reusable components
 
 **Proposed by Claude Code:** the split into four agents, the clarification loop, the policy guard, the database schema and
 the UI design.
