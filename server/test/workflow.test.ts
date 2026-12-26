@@ -1,3 +1,4 @@
+import { setTimeout as sleep } from 'node:timers/promises';
 import type { AgentId, RecommendationReport } from '@onboarding/shared';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Database } from '../src/db/client';
@@ -170,6 +171,40 @@ describe('failure handling', () => {
     const runId = await broken.supervisor.start(failed.caseId, 'human_on_exception');
     await broken.supervisor.idle();
     expect((await broken.repository.getRun(runId)).status).toBe('completed');
+  });
+
+  it('waits for the parallel agent before it fails the run', async () => {
+    const broken = createHarness(db, {
+      provider: rewire('document_completeness', async (output) => {
+        await sleep(100);
+        return output;
+      }),
+    });
+    const original = broken.repository.saveExecution;
+    broken.repository.saveExecution = async (runId, execution) => {
+      if (execution.agentId === 'identity_consistency') throw new Error('disk full');
+      return original(runId, execution);
+    };
+    const run = await broken.review(sample('01-clean-approval'));
+    await sleep(200);
+    const later = await broken.repository.getRun(run.id);
+    expect(later.status).toBe('failed');
+    expect(later.trace.at(-1)).toMatchObject({ type: 'stage_changed', data: { to: 'failed' } });
+    expect(later.executions.map((execution) => execution.agentId)).toEqual(['document_completeness']);
+  });
+
+  it('keeps the first report, and says so, when a second look fails', async () => {
+    const flaky = createHarness(db, {
+      provider: rewire('identity_consistency', (output, call) => {
+        if (call > 1) throw new Error('provider down');
+        return output;
+      }),
+    });
+    const run = await flaky.review(sample('05-name-change-clarified'));
+    expect(run).toMatchObject({ status: 'awaiting_human', recommendation: { outcome: 'refer', source: 'agent' } });
+    expect(run.findings).toContainEqual(expect.objectContaining({ id: 'ID.NAME_VARIATION', severity: 'medium' }));
+    expect(run.trace.some((event) => event.type === 'agent_unavailable')).toBe(false);
+    expect(run.trace.find((event) => event.type === 'report_kept')).toMatchObject({ data: { agentId: 'identity_consistency' } });
   });
 
   it('recovers runs that a crash left behind', async () => {
