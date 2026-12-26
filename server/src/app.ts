@@ -15,6 +15,8 @@ export interface AppDependencies {
   supervisor: Supervisor;
   provider: ReasoningProvider;
   config: Pick<Config, 'ALLOW_FAULT_INJECTION' | 'AUTO_APPROVE_MIN_CONFIDENCE'>;
+  /** Folder with the built UI. */
+  webRoot?: string;
 }
 
 const Id = z.uuid();
@@ -25,7 +27,7 @@ const parseId = (value: unknown, what: string): string => {
   return parsed.data;
 };
 
-export function createApp({ repository, supervisor, provider, config }: AppDependencies): Express {
+export function createApp({ repository, supervisor, provider, config, webRoot = `${REPO_ROOT}web/dist` }: AppDependencies): Express {
   const app = express();
   app.disable('x-powered-by');
   app.use((_req, res, next) => {
@@ -116,8 +118,11 @@ export function createApp({ repository, supervisor, provider, config }: AppDepen
   });
 
   // `npm run build` output, so one process can serve the whole demo.
-  const webRoot = `${REPO_ROOT}web/dist`;
-  if (existsSync(webRoot)) app.use(express.static(webRoot));
+  if (existsSync(webRoot)) {
+    app.use(express.static(webRoot));
+    // Pages such as /cases/:id exist only in the browser. A missing file (with a dot) is still a 404.
+    app.get(/^[^.]*$/, (_req, res) => res.sendFile('index.html', { root: webRoot }));
+  }
 
   const onError: ErrorRequestHandler = (error: unknown, _req, res, next) => {
     if (res.headersSent) return next(error);

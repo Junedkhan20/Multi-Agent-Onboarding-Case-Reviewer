@@ -217,7 +217,7 @@ needs a person.
 - Retries, degraded operation, crash recovery and simulated failures
 - Both autonomy modes, human decisions with comments, and simulated actions
 - Metrics that compare human decisions with AI recommendations
-- 71 automated tests of agents, workflow, failure handling, policy and API
+- 72 automated tests of agents, workflow, failure handling, policy and API
 
 ## Known limitations
 

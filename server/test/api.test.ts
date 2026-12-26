@@ -1,6 +1,10 @@
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import type { CaseDetail, RunDetail } from '@onboarding/shared';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { createApp } from '../src/app';
 import { createMockProvider } from '../src/providers/mock';
 import { createDatabase, createHarness, type Harness, sample } from './helpers';
 
@@ -117,5 +121,23 @@ describe('metrics', () => {
     expect(body.humanDecisions).toBeGreaterThan(0);
     expect(body.agreementRate).toBeGreaterThan(0);
     expect(body.automaticApprovals).toBeGreaterThan(0);
+  });
+});
+
+describe('web pages', () => {
+  it('serves the UI for page addresses, but not for missing files or API routes', async () => {
+    const webRoot = mkdtempSync(join(tmpdir(), 'onboarding-web-'));
+    try {
+      writeFileSync(join(webRoot, 'index.html'), '<title>UI</title>');
+      const app = createApp({ ...harness, provider: createMockProvider(), config: { ALLOW_FAULT_INJECTION: false, AUTO_APPROVE_MIN_CONFIDENCE: 0.85 }, webRoot });
+      for (const page of ['/', '/new', '/cases/123', '/cases/123/edit']) {
+        expect((await request(app).get(page).expect(200)).text).toContain('UI');
+      }
+      await request(app).get('/assets/missing.js').expect(404);
+      const { body } = await request(app).get('/api/nothing-here').expect(404);
+      expect(body.error.code).toBe('not_found');
+    } finally {
+      rmSync(webRoot, { recursive: true });
+    }
   });
 });

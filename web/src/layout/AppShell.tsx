@@ -29,8 +29,8 @@ export function AppShell({ config, cases, selectedId, children }: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
   useEffect(() => {
     const close = () => setMenuOpen(false);
-    window.addEventListener('hashchange', close);
-    return () => window.removeEventListener('hashchange', close);
+    window.addEventListener('popstate', close);
+    return () => window.removeEventListener('popstate', close);
   }, []);
 
   const about = (
