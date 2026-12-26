@@ -91,6 +91,7 @@ export type TraceEventType =
   | 'agent_attempt_failed'
   | 'agent_retry'
   | 'agent_unavailable'
+  | 'report_kept'
   | 'clarification_requested'
   | 'policy_override'
   | 'autonomy_gate'

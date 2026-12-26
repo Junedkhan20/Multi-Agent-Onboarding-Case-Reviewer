@@ -158,7 +158,8 @@ Any stage before `awaiting_human` can also move to `failed` on an internal error
   Executions, findings and trace events are stored as they happen.
 - **Hand-offs.** The supervisor builds each agent's typed input and records the hand-off. Agents never call each other.
 - **Agent failure.** Timeouts, provider errors and unacceptable output are retried with exponential backoff. If an agent
-  still fails, the review continues without its report and the case goes to a person. If the Recommendation agent fails,
+  still fails, the review continues without its report and the case goes to a person. If only the second look after a
+  question fails, the agent's first report stands. If the Recommendation agent fails,
   the supervisor itself issues a referral.
 - **Termination.** A run always ends as completed, awaiting a person, failed or superseded. The limits are 3 attempts per
   agent, 60 seconds per attempt, 1 clarification, 16 agent executions and 4 minutes per run. All but the clarification
@@ -208,7 +209,7 @@ needs a person.
 - Retries, degraded operation, crash recovery and simulated failures
 - Both autonomy modes, human decisions with comments, and simulated actions
 - Metrics that compare human decisions with AI recommendations
-- 69 automated tests of agents, workflow, failure handling, policy and API
+- 71 automated tests of agents, workflow, failure handling, policy and API
 
 ## Known limitations
 

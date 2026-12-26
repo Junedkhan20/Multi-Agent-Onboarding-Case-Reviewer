@@ -97,10 +97,14 @@ export function createSupervisor({ repository, provider, limits, today }: Superv
         data: { from, to, contains },
       });
 
-    /** Runs an agent and turns failure into data, so one agent cannot sink the review. */
+    /**
+     * Runs an agent and turns failure into data, so one agent cannot sink the review.
+     * `hasEarlierReport` means a failure costs nothing but the second look.
+     */
     async function dispatch<Input, Output extends object>(
       agent: Agent<Input, Output>,
       input: Input,
+      hasEarlierReport = false,
     ): Promise<ReportSlot<Output>> {
       const { id: agentId, name } = agent.descriptor;
       const pass = (passes.get(agentId) ?? 0) + 1;
@@ -162,9 +166,11 @@ export function createSupervisor({ repository, provider, limits, today }: Superv
         // Anything else (a database error, a bug) must fail the run.
         if (!(error instanceof AgentError)) throw error;
         await repository.trace(runId, {
-          type: 'agent_unavailable',
+          type: hasEarlierReport ? 'report_kept' : 'agent_unavailable',
           actor: 'supervisor',
-          message: `Continuing without ${name}: ${error.message}`,
+          message: hasEarlierReport
+            ? `The second look by ${name} failed, so its first report stands: ${error.message}`
+            : `Continuing without ${name}: ${error.message}`,
           data: { agentId, kind: error.kind },
         });
         return { status: 'unavailable', reason: error.message };
@@ -222,7 +228,7 @@ export function createSupervisor({ repository, provider, limits, today }: Superv
           data: { ...request },
         });
         if (request.targetAgent === 'identity_consistency') {
-          const second = await dispatch(identityAgent, toIdentityInput(data, date, request));
+          const second = await dispatch(identityAgent, toIdentityInput(data, date, request), true);
           // A failed second pass does not erase the first, valid report.
           if (second.status === 'available') {
             reports = { ...reports, identity_consistency: second };
@@ -233,9 +239,10 @@ export function createSupervisor({ repository, provider, limits, today }: Superv
           }
         } else {
           await repository.trace(runId, {
-            type: 'agent_unavailable',
+            type: 'report_kept',
             actor: 'supervisor',
             message: `${readable(request.targetAgent)} cannot re-examine findings; its first report stands`,
+            data: { agentId: request.targetAgent },
           });
         }
         proposal = await recommend(reports, history);

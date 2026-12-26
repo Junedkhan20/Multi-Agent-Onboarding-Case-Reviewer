@@ -210,7 +210,10 @@ function DecisionForm({ run, onDecided }: { run: RunDetail; onDecided: Props['on
 function agentState(executions: AgentExecution[], run: RunDetail, agentId: AgentId): { label: string; tone: Tone } {
   const last = executions.at(-1);
   const started = run.trace.filter((event) => event.type === 'agent_started' && event.actor === agentId).length;
-  const unavailable = run.trace.some((event) => event.type === 'agent_unavailable' && event.data['agentId'] === agentId);
+  const hasEvent = (type: TraceEventType) =>
+    run.trace.some((event) => event.type === type && event.data['agentId'] === agentId);
+  if (hasEvent('report_kept')) return { label: 'First report kept', tone: 'warn' };
+  const unavailable = hasEvent('agent_unavailable');
   if (run.status === 'running' && started > (last?.status === 'succeeded' ? last.pass : 0) && !unavailable) {
     return { label: 'Working', tone: 'info' };
   }
@@ -282,6 +285,7 @@ const TRACE_TONE: Partial<Record<TraceEventType, Tone>> = {
   agent_succeeded: 'good',
   agent_attempt_failed: 'bad',
   agent_unavailable: 'bad',
+  report_kept: 'warn',
   agent_retry: 'warn',
   clarification_requested: 'info',
   policy_override: 'warn',
