@@ -11,7 +11,7 @@ import {
   type ExecutedAction,
   FINAL_CASE_STATUSES,
   type Finding,
-  type OnboardingCaseData,
+  OnboardingCaseData,
   type Recommendation,
   type RunDetail,
   type RunSummary,
@@ -120,7 +120,8 @@ export function createRepository(db: Database) {
       ]);
       const found = cases.rows[0];
       if (!found) throw notFound('The case');
-      return { ...found, runs: runs.rows };
+      // jsonb does not keep key order; parsing restores the order of the schema.
+      return { ...found, data: OnboardingCaseData.parse(found.data), runs: runs.rows };
     },
 
     async createCase(data: OnboardingCaseData): Promise<string> {
