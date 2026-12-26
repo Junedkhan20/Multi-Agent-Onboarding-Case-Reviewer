@@ -9,7 +9,7 @@ export default defineConfig(({ mode }) => {
     build: {
       // The Content-Security-Policy allows fonts from this origin only, not from data: URLs.
       assetsInlineLimit: 0,
-      // Ant Design is most of the first load; it is cached separately from our own code.
+      // Ant Design makes the main file large. Pages load on demand, in files of their own.
       chunkSizeWarningLimit: 1200,
     },
     // Same-origin in development too, so the API needs no CORS.
