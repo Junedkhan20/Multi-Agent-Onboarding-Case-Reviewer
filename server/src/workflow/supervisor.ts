@@ -43,6 +43,17 @@ const findingsIn = (output: unknown): Finding[] =>
 
 const readable = (id: string) => id.replaceAll('_', ' ');
 
+/**
+ * Like Promise.all, but waits for both before it throws. Otherwise the slower agent
+ * would keep writing to a run that has already been marked as failed.
+ */
+async function settleBoth<A, B>(first: Promise<A>, second: Promise<B>): Promise<[A, B]> {
+  const [a, b] = await Promise.allSettled([first, second]);
+  if (a.status === 'rejected') throw a.reason;
+  if (b.status === 'rejected') throw b.reason;
+  return [a.value, b.value];
+}
+
 /** Used when the Recommendation Agent fails: the workflow still ends safely, with a person. */
 const fallbackReport = (reason: string): RecommendationReport => ({
   outcome: 'refer',
@@ -183,10 +194,10 @@ export function createSupervisor({ repository, provider, limits, today }: Superv
     try {
       await moveTo('specialist_review');
       // Independent of each other, so they run side by side.
-      const [completeness, identity] = await Promise.all([
+      const [completeness, identity] = await settleBoth(
         dispatch(completenessAgent, toCompletenessInput(data, date)),
         dispatch(identityAgent, toIdentityInput(data, date, null)),
-      ]);
+      );
       let reports: SpecialistReports = {
         document_completeness: completeness,
         identity_consistency: identity,
