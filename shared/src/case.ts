@@ -16,7 +16,7 @@ const isRealDate = (value: string): boolean => {
 
 export const IsoDate = z
   .string()
-  .regex(/^\d{4}-\d{2}-\d{2}$/, 'Use the format YYYY-MM-DD')
+  .regex(/^\d{4}-\d{2}-\d{2}$/, 'Enter a date (YYYY-MM-DD)')
   .refine(isRealDate, 'Not a real calendar date');
 
 export const CountryCode = z.string().regex(/^[A-Z]{2}$/, 'Use a two-letter country code, e.g. GB');
