@@ -86,6 +86,7 @@ export async function runAgent<Input, Output>(
       if (problems.length) {
         throw new AgentError('incomplete_output', `The output was incomplete: ${problems.join(' ')}`, problems);
       }
+      record.output = parsed.data;
       accepted = { output: parsed.data };
     } catch (error) {
       record.error =

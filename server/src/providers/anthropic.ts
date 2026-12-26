@@ -15,6 +15,9 @@ function toAgentError(error: unknown, signal: AbortSignal): AgentError {
   if (signal.aborted || error instanceof Anthropic.APIConnectionTimeoutError) {
     return new AgentError('timeout', 'The AI provider did not answer in time');
   }
+  if (error instanceof Anthropic.CredentialsError) {
+    return new AgentError('configuration', 'No usable AI provider credentials were found');
+  }
   if (error instanceof Anthropic.AuthenticationError || error instanceof Anthropic.PermissionDeniedError) {
     return new AgentError('configuration', 'The AI provider rejected the credentials');
   }
@@ -28,7 +31,7 @@ function toAgentError(error: unknown, signal: AbortSignal): AgentError {
     const permanent = error.status !== undefined && error.status >= 400 && error.status < 500 && error.status !== 408 && error.status !== 409;
     return new AgentError(permanent ? 'configuration' : 'provider_error', `The AI provider returned status ${error.status ?? 'unknown'}`);
   }
-  // Credential lookup and JSON parsing problems surface as the SDK's base error.
+  // A reply that does not parse surfaces as the SDK's base error.
   if (error instanceof Anthropic.AnthropicError) {
     return new AgentError('invalid_output', 'The AI provider reply could not be used');
   }
