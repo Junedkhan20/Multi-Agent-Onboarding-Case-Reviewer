@@ -1,5 +1,7 @@
 # Multi-Agent Onboarding Case Reviewer
 
+- [Youtube Demo](https://youtu.be/Rus0DFaSpzo)
+
 Four specialised AI agents review a **synthetic** bank onboarding case. A supervisor coordinates them, deterministic
 policy rules check their result, and a person decides, unless the case is a clean approval and automatic processing is on.
 
@@ -131,11 +133,11 @@ layout, with its colours in `web/src/index.css`.
 
 Each one implements the same [`Agent<Input, Output>`](server/src/agents/types.ts) contract:
 
-1. **`investigate`**: private, deterministic tools establish facts, such as name comparison or document rules.
-2. **`instructions`**: the model judges and explains those facts in pursuit of the agent's goal.
-3. **`outputSchema`**: a Zod schema enforces the structure of the answer.
-4. **`review`**: a semantic check asks whether the agent did its job. It may not drop a fact, lower a severity, reduce a
-   risk score or cite a finding that does not exist. Problems are sent back to the model on the next attempt.
+1. `investigate`: private, deterministic tools establish facts, such as name comparison or document rules.
+2. `instructions`: the model judges and explains those facts in pursuit of the agent's goal.
+3. `outputSchema`: a Zod schema enforces the structure of the answer.
+4. `review`: a semantic check asks whether the agent did its job. It may not drop a fact, lower a severity, reduce a
+risk score or cite a finding that does not exist. Problems are sent back to the model on the next attempt.
 
 They also collaborate: the Risk agent uses the earlier agents' results, and the Recommendation agent can question the
 Identity agent before it settles.
@@ -163,17 +165,17 @@ stateDiagram-v2
 Any stage before `awaiting_human` can also move to `failed` on an internal error.
 
 - **State.** Every stage change is checked against a transition table and stored with a compare-and-set update.
-  Executions, findings and trace events are stored as they happen.
+Executions, findings and trace events are stored as they happen.
 - **Hand-offs.** The supervisor builds each agent's typed input and records the hand-off. Agents never call each other.
 - **Agent failure.** Timeouts, provider errors and unacceptable output are retried with exponential backoff. If an agent
-  still fails, the review continues without its report and the case goes to a person. If only the second look after a
-  question fails, the agent's first report stands. If the Recommendation agent fails,
-  the supervisor itself issues a referral.
+still fails, the review continues without its report and the case goes to a person. If only the second look after a
+question fails, the agent's first report stands. If the Recommendation agent fails,
+the supervisor itself issues a referral.
 - **Termination.** A run always ends as completed, awaiting a person, failed or superseded. The limits are 3 attempts per
-  agent, 60 seconds per attempt, 1 clarification, 16 agent executions and 4 minutes per run. All but the clarification
-  limit are set in `.env`.
+agent, 60 seconds per attempt, 1 clarification, 16 agent executions and 4 minutes per run. All but the clarification
+limit are set in `.env`.
 - **Recommendation, decision and action are separate.** They have separate tables. The database refuses an action without
-  a decision, a second decision on a run, and an automatic decision that is not an approval.
+a decision, a second decision on a run, and an automatic decision that is not an approval.
 - **Policy guard.** Deterministic rules check the AI's proposal. They can only change it to "refer".
 
 ## Autonomy modes
@@ -223,9 +225,9 @@ needs a person.
 
 - There is no login. The reviewer types a name, so the audit trail does not prove who decided.
 - The Claude provider was only tested up to authentication (a rejected key). No review has been run with a live model, so
-  its judgement and cost have not been measured.
+its judgement and cost have not been measured.
 - Reviews run inside the API process. Run only one server instance, because a starting server marks all running reviews
-  as failed.
+as failed.
 - The UI polls for progress, and the case list shows at most 500 cases.
 - Automated tests cover the server. The UI was checked in a browser but has no automated tests in this repository.
 
@@ -233,23 +235,23 @@ needs a person.
 
 - **Least data per agent.** Each agent gets only what its task needs. For example, the completeness agent sees no names.
 - **Untrusted text.** Applicant notes go only to the Risk agent, marked as data. No agent has a tool that acts, and the
-  policy guard and autonomy gate are plain code, so a manipulated model cannot open an account.
+policy guard and autonomy gate are plain code, so a manipulated model cannot open an account.
 - **Input and output.** Every request and every AI answer is validated. SQL is parameterised. Errors shown to users
-  contain no internal details.
+contain no internal details.
 - **Audit.** Database triggers block updates and deletes of trace events, decisions and agent executions.
 - **Exposure.** The server listens on localhost only and sends a Content-Security-Policy. Secrets stay in `.env`, which
-  Git ignores.
+Git ignores.
 - **Third parties.** With Claude enabled, case data leaves your machine. This is acceptable here only because it is
-  synthetic.
+synthetic.
 
 ## How this would be productionised
 
 1. **Identity and access:** single sign-on, reviewer roles, and a second approver for high-risk cases.
 2. **Durable execution:** move runs to a queue with workers and leases, or a workflow engine, so they resume after a crash
-   and scale beyond one instance.
+and scale beyond one instance.
 3. **Real actions:** write actions to an outbox in the decision transaction, with idempotency keys and retries.
 4. **Data protection:** encryption, retention rules, redacted agent inputs in storage, restricted database roles, and a
-   data-processing agreement with the AI provider.
+data-processing agreement with the AI provider.
 5. **Model governance:** version prompts, models and policies on every run, and run an evaluation set before each change.
 6. **Operations:** tracing, cost and latency dashboards, alerts on referral and failure rates, rate limits and CI/CD.
 
