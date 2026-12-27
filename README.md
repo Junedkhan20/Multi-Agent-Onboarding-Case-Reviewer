@@ -1,6 +1,10 @@
 # Multi-Agent Onboarding Case Reviewer
 
-- [Youtube Demo](https://youtu.be/Rus0DFaSpzo)
+<p align="center">
+  <a href="https://multi-agent-onboarding-case-reviewer.onrender.com/"><img src="docs/link-live.png" width="400" alt="Try it live: open the hosted demo"></a>
+  <a href="https://youtu.be/Rus0DFaSpzo"><img src="docs/link-video.png" width="400" alt="Watch the film: 94-second demo on YouTube"></a>
+</p>
+<p align="center"><sub>The live demo sleeps when nobody uses it, so the first visit can take about a minute. It runs the offline mock AI.</sub></p>
 
 Four specialised AI agents review a **synthetic** bank onboarding case. A supervisor coordinates them, deterministic
 policy rules check their result, and a person decides, unless the case is a clean approval and automatic processing is on.
@@ -239,7 +243,8 @@ policy guard and autonomy gate are plain code, so a manipulated model cannot ope
 - **Input and output.** Every request and every AI answer is validated. SQL is parameterised. Errors shown to users
 contain no internal details.
 - **Audit.** Database triggers block updates and deletes of trace events, decisions and agent executions.
-- **Exposure.** The server listens on localhost only and sends a Content-Security-Policy. Secrets stay in `.env`, which
+- **Exposure.** The server listens on localhost unless `HOST` is changed, as it is for the live demo. That demo is public and
+has no login, so it uses only invented data and the mock AI. The server sends a Content-Security-Policy. Secrets stay in `.env`, which
 Git ignores.
 - **Third parties.** With Claude enabled, case data leaves your machine. This is acceptable here only because it is
 synthetic.
